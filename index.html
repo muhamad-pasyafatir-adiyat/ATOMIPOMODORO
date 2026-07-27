@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AtomiPomo — Smart Study Timer</title>
+    <meta name="description" content="Aplikasi Pomodoro timer untuk mahasiswa. Atur waktu belajar UTS & UAS dengan metode Pomodoro yang terbukti efektif.">
+    <meta name="theme-color" content="#0a0f1e">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23ef4444' stroke='%23ef4444'/%3E%3Cpath d='M12 8c-1.5 0-2-1.5-2-1.5s.5-1.5 2-1.5 2 1.5 2 1.5-.5 1.5-2 1.5z' fill='%2322c55e' stroke='%2322c55e'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='3' transform='rotate(45 12 12)' stroke='%233b82f6'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='3' transform='rotate(-45 12 12)' stroke='%233b82f6'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================
+         AUTH PAGE
+         ============================================ -->
+    <div id="auth-page" class="page active">
+        <div class="auth-container">
+
+            <!-- Left Panel — Branding -->
+            <div class="auth-brand">
+                <div class="brand-orbs">
+                    <div class="orb orb-1"></div>
+                    <div class="orb orb-2"></div>
+                    <div class="orb orb-3"></div>
+                </div>
+                <div class="auth-brand-content">
+                    <div class="brand-logo">
+                        <div class="brand-logo-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4" fill="#ef4444" stroke="#ef4444" />
+                                <path d="M12 8c-1.5 0-2-1.5-2-1.5s.5-1.5 2-1.5 2 1.5 2 1.5-.5 1.5-2 1.5z" fill="#22c55e" stroke="#22c55e"/>
+                                <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(45 12 12)" stroke="white"/>
+                                <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-45 12 12)" stroke="white"/>
+                            </svg>
+                        </div>
+                        <h1>AtomiPomo</h1>
+                    </div>
+                    <p class="brand-tagline">Langkah kecil, hasil besar.<br>Belajar efektif dengan metode Pomodoro.</p>
+                    <div class="brand-features">
+                        <div class="brand-feature">
+                            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                            <span>Timer Pomodoro 25/5/15</span>
+                        </div>
+                        <div class="brand-feature">
+                            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                            <span>Statistik & Progress Belajar</span>
+                        </div>
+                        <div class="brand-feature">
+                            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+                            <span>Notifikasi Otomatis</span>
+                        </div>
+                        <div class="brand-feature">
+                            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+                            <span>Mini Timer Always-on-Top</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel — Forms -->
+            <div class="auth-forms">
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <h2 class="flex-center gap-2">Selamat Datang <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v5"/><path d="M14 11V9a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v5"/><path d="M10 11V7a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v5"/><path d="M6 11V5a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v5"/><path d="M18 11c0 5-4 9-9 9-5 0-7-4-7-4v-5c0-1.5 2.5-3 5-3h8c1.5 0 3 1.5 3 3z"/></svg></h2>
+                    <p>Masuk ke akun AtomiPomo kamu</p>
+                    <form id="login-form-el">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="email@contoh.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" id="login-btn" class="btn btn-primary btn-full">
+                            Masuk
+                        </button>
+                    </form>
+                    <p class="auth-switch">Belum punya akun? <a href="#" id="show-register">Daftar sekarang</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-form" class="auth-form">
+                    <h2 class="flex-center gap-2">Buat Akun Baru <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></h2>
+                    <p>Mulai perjalanan belajar efektif kamu</p>
+                    <form id="register-form-el">
+                        <div class="form-group">
+                            <label for="register-name">Nama Lengkap</label>
+                            <input type="text" id="register-name" placeholder="Nama kamu" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" placeholder="email@contoh.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" placeholder="Min. 6 karakter" required autocomplete="new-password" minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Konfirmasi Password</label>
+                            <input type="password" id="register-confirm" placeholder="Ulangi password" required autocomplete="new-password">
+                        </div>
+                        <button type="submit" id="register-btn" class="btn btn-primary btn-full">
+                            Daftar
+                        </button>
+                    </form>
+                    <p class="auth-switch">Sudah punya akun? <a href="#" id="show-login">Masuk di sini</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MAIN APP
+         ============================================ -->
+    <div id="app-page" class="page">
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" fill="#ef4444" stroke="#ef4444" />
+                            <path d="M12 8c-1.5 0-2-1.5-2-1.5s.5-1.5 2-1.5 2 1.5 2 1.5-.5 1.5-2 1.5z" fill="#22c55e" stroke="#22c55e"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(45 12 12)" stroke="white"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-45 12 12)" stroke="white"/>
+                        </svg>
+                    </div>
+                    <span>AtomiPomo</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="#" class="nav-link active" data-view="dashboard" id="nav-dashboard">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-view="timer" id="nav-timer">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 14"/>
+                        </svg>
+                        <span>Timer</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">User</span>
+                        <span class="user-email" id="user-email">user@mail.com</span>
+                    </div>
+                </div>
+                <div class="sidebar-actions flex-center gap-2">
+                    <button id="settings-btn" class="btn-icon" title="Pengaturan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                    <button id="logout-btn" class="btn-icon" title="Logout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content">
+
+            <!-- ====== DASHBOARD VIEW ====== -->
+            <section id="dashboard-view" class="view active">
+                <div class="view-header">
+                    <div>
+                        <h1 id="greeting" class="flex-center gap-2">Selamat Malam <svg class="icon-lg" id="greeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg></h1>
+                        <p class="view-subtitle" id="dashboard-subtitle">Berikut ringkasan belajar kamu hari ini</p>
+                    </div>
+                    <button id="go-to-timer" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Mulai Belajar
+                    </button>
+                </div>
+
+                <!-- Progress Tabs -->
+                <div class="progress-tabs">
+                    <button class="progress-tab active" data-period="daily">Hari Ini</button>
+                    <button class="progress-tab" data-period="weekly">Minggu Ini</button>
+                    <button class="progress-tab" data-period="monthly">Bulan Ini</button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-sessions">0</span>
+                            <span class="stat-label" id="label-sessions">Sesi Hari Ini</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-minutes">0<small style="font-size:0.5em;color:var(--text-muted);margin-left:2px">min</small></span>
+                            <span class="stat-label">Menit Fokus</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26z"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-streak">0</span>
+                            <span class="stat-label">Streak Hari</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total">0</span>
+                            <span class="stat-label">Total Sesi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today Progress -->
+                <div class="card">
+                    <h3 class="flex-center gap-2"><svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> <span id="progress-title">Progress Hari Ini</span></h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="daily-progress" style="width:0%"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">0 dari 8 sesi target tercapai</p>
+                </div>
+
+                <!-- Recent Sessions -->
+                <div class="card">
+                    <h3 class="flex-center gap-2"><svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Sesi Terakhir</h3>
+                    <div id="recent-sessions" class="sessions-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">🍅</span>
+                            <p>Belum ada sesi hari ini.</p>
+                            <p>Mulai belajar untuk melihat progress kamu!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== TIMER VIEW ====== -->
+            <section id="timer-view" class="view">
+                <div class="timer-container">
+
+                    <!-- Session Type Tabs -->
+                    <div class="timer-tabs">
+                        <button class="timer-tab active" data-type="focus" id="tab-focus">Fokus</button>
+                        <button class="timer-tab" data-type="short-break" id="tab-short-break">Istirahat</button>
+                        <button class="timer-tab" data-type="long-break" id="tab-long-break">Istirahat Panjang</button>
+                    </div>
+
+                    <!-- Timer Circle -->
+                    <div class="timer-circle-wrapper">
+                        <svg class="timer-svg" viewBox="0 0 320 320">
+                            <defs>
+                                <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#60a5fa"/>
+                                    <stop offset="50%" stop-color="#3b82f6"/>
+                                    <stop offset="100%" stop-color="#2563eb"/>
+                                </linearGradient>
+                                <linearGradient id="breakGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4ade80"/>
+                                    <stop offset="100%" stop-color="#22c55e"/>
+                                </linearGradient>
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="6" result="blur1"/>
+                                    <feFlood flood-color="#3b82f6" flood-opacity="0.4" result="color"/>
+                                    <feComposite in="color" in2="blur1" operator="in" result="glow1"/>
+                                    <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur2"/>
+                                    <feMerge>
+                                        <feMergeNode in="glow1"/>
+                                        <feMergeNode in="blur2"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <circle class="timer-bg" cx="160" cy="160" r="140"/>
+                            <circle class="timer-progress" cx="160" cy="160" r="140" id="timer-progress"/>
+                        </svg>
+                        <div class="timer-display">
+                            <span class="timer-time" id="timer-time">25:00</span>
+                            <span class="timer-label" id="timer-label">FOKUS</span>
+                        </div>
+                    </div>
+
+                    <!-- Session Counter Dots -->
+                    <div class="session-counter" id="session-counter">
+                        <span class="session-dot active"></span>
+                        <span class="session-dot"></span>
+                        <span class="session-dot"></span>
+                        <span class="session-dot"></span>
+                    </div>
+
+                    <!-- Timer Controls -->
+                    <div class="timer-controls">
+                        <button id="btn-stop" class="btn-control btn-stop" title="Stop (Esc)" disabled>
+                            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                        </button>
+                        <button id="btn-start" class="btn-control btn-start" title="Start / Pause (Space)">
+                            <svg viewBox="0 0 24 24" id="start-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </button>
+                        <button id="btn-pip" class="btn-control btn-pip" title="Mini Timer (Picture-in-Picture)">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <rect x="12" y="9" width="8" height="6" rx="1" fill="currentColor" opacity="0.3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p style="color:var(--text-muted);font-size:0.8rem;margin-top:0.5rem;">
+                        Tekan <kbd style="padding:2px 6px;background:var(--bg-tertiary);border-radius:4px;font-size:0.75rem;">Space</kbd> untuk Start/Pause,
+                        <kbd style="padding:2px 6px;background:var(--bg-tertiary);border-radius:4px;font-size:0.75rem;">Esc</kbd> untuk Stop
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Settings Modal Template -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-card settings-card">
+            <div class="flex-center" style="justify-content:space-between; margin-bottom: 1.5rem;">
+                <h2 style="margin:0;">Pengaturan Timer</h2>
+                <button id="close-settings" class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            
+            <div class="settings-group">
+                <label>Durasi Fokus</label>
+                <div class="settings-options" id="focus-duration-options">
+                    <button class="settings-option active" data-val="25">25 mnt</button>
+                    <button class="settings-option" data-val="45">45 mnt</button>
+                    <button class="settings-option" data-val="60">60 mnt</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <label>Siklus sebelum Istirahat Panjang</label>
+                <div class="settings-options" id="interval-options">
+                    <button class="settings-option" data-val="2">2</button>
+                    <button class="settings-option" data-val="3">3</button>
+                    <button class="settings-option active" data-val="4">4</button>
+                    <button class="settings-option" data-val="5">5</button>
+                </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 2rem;">
+                <button class="btn btn-primary btn-full" id="save-settings-btn">Simpan Pengaturan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Modal Template (injected by JS) -->
+
+    <script src="app.js"></script>
+</body>
+</html>
